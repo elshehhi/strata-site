@@ -4,12 +4,16 @@ import MakerLetter from "@/components/nine/MakerLetter";
 import FoundingCountdown from "@/components/nine/FoundingCountdown";
 import BuyFlow from "@/components/nine/BuyFlow";
 import { TIERS, FOUNDING_DEADLINE } from "@/lib/tiers";
-import { getDict, isLocale, type Locale } from "@/lib/i18n";
+import { altsFor, getDict, isLocale, type Locale } from "@/lib/i18n";
 
 export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
   const lang: Locale = isLocale(params.lang) ? params.lang : "ar";
   const t = getDict(lang);
-  return { title: t.pricing.metaTitle, description: t.pricing.metaDesc };
+  return {
+    title: t.pricing.metaTitle,
+    description: t.pricing.metaDesc,
+    alternates: altsFor(lang, "/pricing"),
+  };
 }
 
 /**

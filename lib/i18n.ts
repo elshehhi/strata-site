@@ -35,6 +35,22 @@ export function dirFor(lang: Locale): "rtl" | "ltr" {
   return lang === "ar" ? "rtl" : "ltr";
 }
 
+/** Absolute site origin — mirrors app/robots.ts, app/sitemap.ts, and the layout. */
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://strata.photography";
+
+/**
+ * Per-page `alternates` for metadata: a self-canonical absolute URL plus the
+ * existing bilingual hreflang map (unchanged). `path` is the route under the
+ * locale segment ("" for home, "/pricing", …).
+ */
+export function altsFor(lang: Locale, path = "") {
+  return {
+    canonical: `${SITE_URL}/${lang}${path}`,
+    languages: { ar: "/ar", en: "/en" },
+  };
+}
+
 /** The bilingual field guide (docs-site/site). In production publish it at
  *  /docs on the same host; locally a junction public/docs → docs-site/site
  *  serves the identical tree. */
@@ -190,9 +206,17 @@ const en = {
       "First run: Windows SmartScreen may pause an app it hasn't met yet. Choose “More info”, then “Run anyway” — the installer is checksummed on this page, and the warning fades as the release earns its reputation.",
     macTitle: "macOS",
     macLine: "Not yet. The field came first; the Mac build follows. Write if you want to be told the day it lands.",
+    macSpec: "Apple Silicon & Intel · macOS 13 or later",
+    macGetSilicon: "Apple Silicon (M1–M4)",
+    macGetIntel: "Intel",
+    macChip:
+      "Not sure which chip? Apple menu → About This Mac. “Apple M1/M2/M3/M4” is Apple Silicon; anything naming an Intel processor takes the Intel build.",
+    macFirstRun:
+      "Signed and notarized by Apple, so it opens without the “unidentified developer” wall — macOS only asks once to confirm an app downloaded from the internet.",
     reqTitle: "What it asks of the machine",
     reqs: [
       "Windows 10 or 11, 64-bit",
+      "macOS 13 (Ventura) or later — Apple Silicon or Intel",
       "16 GB RAM recommended for full-resolution stacks",
       "RAW from every major maker — Canon, Nikon, Sony, Fujifilm and more",
       "No GPU required; every core you have is used politely",
@@ -588,9 +612,17 @@ const ar: Dict = {
       "في أول تشغيل قد يتوقف Windows SmartScreen عند تطبيق لم يقابله من قبل. اختر «More info» ثم «Run anyway» — بصمة المثبّت منشورة في هذه الصفحة، والتحذير يتلاشى كلما اكتسب الإصدار سمعته.",
     macTitle: "macOS",
     macLine: "ليس بعد. الميدان جاء أولًا؛ ونسخة ماك تتبعه. راسلنا إن أردت أن تُخبَر يوم وصولها.",
+    macSpec: "أبل سيليكون وإنتل · ماك 13 أو أحدث",
+    macGetSilicon: "أبل سيليكون (M1–M4)",
+    macGetIntel: "إنتل",
+    macChip:
+      "لا تعرف معالجك؟ قائمة أبل ← «حول هذا الماك». إن ظهر «Apple M1/M2/M3/M4» فهو أبل سيليكون؛ وإن ذُكر معالج Intel فاختر نسخة إنتل.",
+    macFirstRun:
+      "البناء موقّع وموثّق من أبل، فيفتح دون جدار «مطوّر غير معروف» — يكتفي ماك بسؤالك مرة واحدة لتأكيد فتح تطبيق نُزّل من الإنترنت.",
     reqTitle: "ما الذي تطلبه من الجهاز",
     reqs: [
       "ويندوز 10 أو 11، 64-بت",
+      "ماك 13 (Ventura) أو أحدث — أبل سيليكون أو إنتل",
       "يُستحسن 16 GB من الذاكرة للرزم كاملة الدقة",
       "RAW من كل الصنّاع الكبار — كانون، نيكون، سوني، فوجي وغيرها",
       "لا حاجة لبطاقة رسوميات؛ وكل أنوية معالجك تُستخدم بأدب",
