@@ -1,0 +1,41 @@
+name: CI
+
+# A site that takes payment had `next lint` and nothing else — no typecheck,
+# and no workflow to run one. Netlify's deploy preview builds the site, but a
+# build that fails is found after the push rather than on it.
+#
+# This repo is a MIRROR of `strata-site/` inside elshehhi/focusstack, which is
+# canonical (see README). The canonical copy is covered by that repo's own
+# strata-site.yml. `.github/` is the one directory excluded from the
+# byte-identical rule, because CI belongs to the repository, not the site.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: typecheck
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      # No lint step: this repo has no ESLint config, so `next lint` drops into
+      # its interactive setup prompt and exits non-zero — it would hang or fail
+      # CI on the first run rather than find anything. Typecheck is the gate
+      # here until someone adds a config deliberately.
