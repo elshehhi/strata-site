@@ -1,5 +1,16 @@
 # STRATA — marketing site & checkout
 
+## Source of truth
+
+This site lives in two places: `strata-site/` inside the `focusstack` repo,
+and the standalone `elshehhi/strata-site` repo. **The focusstack copy is
+canonical; the standalone repo is a mirror of it.** Make changes in the
+focusstack copy and mirror them into the standalone repo — never the other
+way round. The two are meant to be byte-identical: `diff -rq` between them
+should report nothing but `.git`. They drifted three batches apart once
+(2026-06-15 → 2026-07-18) because work landed only on the canonical side
+and was never carried across.
+
 Not a software landing page: a continuous scroll journey — trailhead →
 the strata → depth as a place → authorship → work from the field →
 custody → the print room — over a live WebGL contour landscape, ending in
