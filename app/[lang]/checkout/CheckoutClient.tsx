@@ -8,7 +8,7 @@ import {
   EmbeddedCheckoutProvider,
 } from "@stripe/react-stripe-js";
 import StrataMark from "@/components/StrataMark";
-import type { Billing, Tier } from "@/lib/tiers";
+import { formatPrice, type Billing, type Tier } from "@/lib/tiers";
 import type { Dict, Locale, TierStrings } from "@/lib/i18n";
 
 /**
@@ -80,7 +80,7 @@ export default function CheckoutClient({
           ))}
         </ul>
         <p className="voice-moment mt-8 text-heading text-paper-hi">
-          ${billing === "annual" ? tier.priceAnnual : tier.priceMonthly}
+          {formatPrice(billing === "annual" ? tier.priceAnnual : tier.priceMonthly, lang)}
           <span className="voice-truth text-caption text-paper-low ms-2">
             {billing === "annual" ? t.perYear : t.perMonth}
           </span>

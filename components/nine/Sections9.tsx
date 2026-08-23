@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion, type Variants } from "framer-motion";
-import { TIERS, FOUNDING_DEADLINE } from "@/lib/tiers";
+import { TIERS, FOUNDING_DEADLINE, formatPrice } from "@/lib/tiers";
 import FoundingCountdown from "./FoundingCountdown";
 import BuyFlow from "./BuyFlow";
 import type { Dict, Locale } from "@/lib/i18n";
@@ -236,10 +236,10 @@ export function Pricing9({
                     </p>
                     <p className="mt-3 flex items-baseline gap-2.5">
                       <span className="voice-truth text-lead text-paper-low/70 line-through decoration-rust/60 decoration-1">
-                        ${tier.regularMonthly}
+                        {formatPrice(tier.regularMonthly, lang)}
                       </span>
                       <span className="voice-moment text-feature text-paper-hi">
-                        ${tier.priceMonthly}
+                        {formatPrice(tier.priceMonthly, lang)}
                       </span>
                       <span className="voice-truth text-caption text-paper-low">
                         {closing.perMonth}
@@ -275,9 +275,9 @@ export function Pricing9({
                     </div>
                     <p className="voice-truth mt-2 text-caption text-paper-low">
                       <span className="line-through decoration-rust/60 me-1.5">
-                        ${tier.regularMonthly}
+                        {formatPrice(tier.regularMonthly, lang)}
                       </span>
-                      <span className="text-dawn">${tier.priceMonthly}</span> {closing.perMonth}
+                      <span className="text-dawn">{formatPrice(tier.priceMonthly, lang)}</span> {closing.perMonth}
                       <span className="mx-1.5" aria-hidden>
                         ·
                       </span>

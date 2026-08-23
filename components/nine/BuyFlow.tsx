@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { activateUrl, annualSaving, type Tier } from "@/lib/tiers";
+import { activateUrl, annualSaving, formatPrice, type Tier } from "@/lib/tiers";
 import type { Dict, Locale } from "@/lib/i18n";
 
 /**
@@ -95,7 +95,7 @@ export default function BuyFlow({
                   </span>
                 </div>
                 <p className="mt-1.5">
-                  <span className="voice-moment text-heading text-paper-hi">${tier.priceAnnual}</span>
+                  <span className="voice-moment text-heading text-paper-hi">{formatPrice(tier.priceAnnual, lang)}</span>
                   <span className="voice-truth text-caption text-paper-low"> {t.perYear}</span>
                 </p>
                 <p className="voice-truth text-caption text-dawn mt-1.5">
@@ -111,7 +111,7 @@ export default function BuyFlow({
               >
                 <span className="voice-moment text-lead text-paper-hi">{t.monthlyLabel}</span>
                 <p className="mt-1.5">
-                  <span className="voice-moment text-heading text-paper-hi">${tier.priceMonthly}</span>
+                  <span className="voice-moment text-heading text-paper-hi">{formatPrice(tier.priceMonthly, lang)}</span>
                   <span className="voice-truth text-caption text-paper-low"> {t.perMonth}</span>
                 </p>
                 <p className="voice-truth text-caption text-paper-low mt-1.5">{t.off50}</p>

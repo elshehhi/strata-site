@@ -79,7 +79,7 @@ const en = {
     pricing: "Pricing",
     docs: "Guide",
     get: "Get STRATA",
-    fromPrice: "50% off · from $5/mo",
+    fromPrice: "50% off · from 33 AED/mo",
     switchLabel: "العربية",
   },
   hero: {
@@ -176,7 +176,7 @@ const en = {
     printChip: "merged · refined · exported in STRATA",
     altPrint: "A finished STRATA photo — refined by hand",
     h: "Try STRATA on your next shoot.",
-    p: "Three plans, same engine and 16-bit quality. They differ only in export formats.",
+    p: "Two plans, same engine and 16-bit quality. Pro adds DNG export.",
     from: "from",
     perMonth: "/ month",
     cta: "Choose your plan",
@@ -274,7 +274,7 @@ const en = {
       "Here's the fix: shoot a few frames, each focused at a different distance, and STRATA merges them into one photo that's sharp front to back — the near flower and the far peak, both. It all runs on your own computer, and your photos never leave it.",
     heroOfferLabel: "Founding launch · 50% off",
     heroOfferCta: "Claim the founding price",
-    heroOfferSub: "From $5/mo · try it free for 14 days · cancel anytime.",
+    heroOfferSub: "From 33 AED/mo · try it free for 14 days · cancel anytime.",
     altBefore: "A single frame — the flowers sharp, the mountains soft",
     altAfter: "The STRATA merge — flowers and mountains both sharp",
     provokeLabel: "The problem",
@@ -339,7 +339,6 @@ const en = {
     off: {
       personal: `${OFF.personal}% off`,
       professional: `${OFF.professional}% off`,
-      studio: `${OFF.studio}% off`,
     } as Record<TierId, string>,
     foundingNote: "Launch price — half the regular price. It goes up with future updates.",
     priceLock:
@@ -356,14 +355,12 @@ const en = {
       secs: "sec",
     },
     annual: {
-      personal: `or $${PRICE.personal.priceAnnual}/year — save $${SAVE.personal}`,
-      professional: `or $${PRICE.professional.priceAnnual}/year — save $${SAVE.professional}`,
-      studio: `or $${PRICE.studio.priceAnnual}/year — save $${SAVE.studio}`,
+      personal: `or ${PRICE.personal.priceAnnual} AED/year — save ${SAVE.personal} AED`,
+      professional: `or ${PRICE.professional.priceAnnual} AED/year — save ${SAVE.professional} AED`,
     } as Record<TierId, string>,
     payAnnual: {
-      personal: `Pay yearly — $${PRICE.personal.priceAnnual} (save $${SAVE.personal})`,
-      professional: `Pay yearly — $${PRICE.professional.priceAnnual} (save $${SAVE.professional})`,
-      studio: `Pay yearly — $${PRICE.studio.priceAnnual} (save $${SAVE.studio})`,
+      personal: `Pay yearly — ${PRICE.personal.priceAnnual} AED (save ${SAVE.personal} AED)`,
+      professional: `Pay yearly — ${PRICE.professional.priceAnnual} AED (save ${SAVE.professional} AED)`,
     } as Record<TierId, string>,
     trialLine:
       TRIAL_DAYS > 0
@@ -396,7 +393,7 @@ const en = {
   pricing: {
     metaTitle: "Pricing",
     metaDesc:
-      "Three plans — Personal, Professional, Studio. Same engine and same 16-bit quality; they differ only in export formats.",
+      "Two plans — Basic and Pro. Same engine and same 16-bit quality; Pro adds DNG export.",
     register: "Start here",
     h1a: "Choose your plan.",
     h1b: "Stay in control.",
@@ -440,7 +437,7 @@ const en = {
   },
   tiers: {
     personal: {
-      name: "Personal",
+      name: "Basic",
       reading: "For photographers who want fully sharp photos, starting out.",
       carries: [
         "The full workflow — develop, align, merge, refine",
@@ -449,26 +446,16 @@ const en = {
         "JPEG and TIFF export in sRGB",
         "All four refine tools",
       ],
-      edge: "DNG and wide-gamut export are in the Professional plan.",
+      edge: "DNG export is what Pro adds.",
     },
     professional: {
-      name: "Professional",
+      name: "Pro",
       reading: "For photographers who keep editing in Camera Raw after the merge.",
       carries: [
-        "Everything in Personal",
+        "Everything in Basic",
         "DNG export — a raw file you fully grade in Camera Raw",
         "Wide-gamut 16-bit TIFF export",
         "STRATA develops faithfully; you control the color and look",
-      ],
-    },
-    studio: {
-      name: "Studio",
-      reading: "For studios — one license across several computers.",
-      carries: [
-        "Everything in Professional",
-        "Activate on up to 3 computers",
-        "Priority support straight from the maker",
-        "Early access to new updates",
       ],
     },
   } as Record<TierId, TierStrings>,
@@ -486,7 +473,7 @@ const ar: Dict = {
     pricing: "التسعير",
     docs: "دليل الاستخدام",
     get: "احصل على ستراتا",
-    fromPrice: "خصم 50% · من $5 شهريًا",
+    fromPrice: "خصم 50% · من 33 د.إ شهريًا",
     switchLabel: "English",
   },
   hero: {
@@ -583,7 +570,7 @@ const ar: Dict = {
     printChip: "دُمجت ونُقِّحت وصُدِّرت في ستراتا",
     altPrint: "صورة جاهزة من ستراتا — نُقِّحت يدويًا",
     h: "جرّب ستراتا في تصويرك القادم.",
-    p: "ثلاث باقات، بالمحرّك نفسه وجودة 16 بت نفسها. الفرق بينها في صيغ التصدير فقط.",
+    p: "باقتان، بالمحرّك نفسه وجودة 16 بت نفسها. والفرق أن Pro تصدّر DNG.",
     from: "من",
     perMonth: "/ شهريًا",
     cta: "اختر باقتك",
@@ -675,7 +662,7 @@ const ar: Dict = {
       "هنا يأتي دور ستراتا: تلتقط عدّة صور، كل واحدة مركّزة على مسافة مختلفة، فيجمعها في صورة واحدة واضحة بالكامل — القريب والبعيد معًا. كل المعالجة تتم على جهازك، وصورك لا تخرج منه.",
     heroOfferLabel: "إطلاق المؤسِّسين · خصم 50%",
     heroOfferCta: "احجز سعر التأسيس",
-    heroOfferSub: "من $5 شهريًا · جرّبه 14 يومًا مجانًا · ألغِ متى شئت.",
+    heroOfferSub: "من 33 د.إ شهريًا · جرّبه 14 يومًا مجانًا · ألغِ متى شئت.",
     altBefore: "إطار واحد — الزهور حادّة والجبال ليّنة",
     altAfter: "دمج ستراتا — الزهور والجبال حادّتان معًا",
     provokeLabel: "المشكلة",
@@ -734,7 +721,6 @@ const ar: Dict = {
     off: {
       personal: `خصم ${OFF.personal}%`,
       professional: `خصم ${OFF.professional}%`,
-      studio: `خصم ${OFF.studio}%`,
     } as Record<TierId, string>,
     foundingNote: "سعر إطلاق مخفّض — نصف السعر العادي. سيرتفع مع التحديثات القادمة.",
     priceLock:
@@ -751,14 +737,12 @@ const ar: Dict = {
       secs: "ثانية",
     },
     annual: {
-      personal: `أو $${PRICE.personal.priceAnnual} سنويًا — وفّر $${SAVE.personal}`,
-      professional: `أو $${PRICE.professional.priceAnnual} سنويًا — وفّر $${SAVE.professional}`,
-      studio: `أو $${PRICE.studio.priceAnnual} سنويًا — وفّر $${SAVE.studio}`,
+      personal: `أو ${PRICE.personal.priceAnnual} د.إ سنويًا — وفّر ${SAVE.personal} د.إ`,
+      professional: `أو ${PRICE.professional.priceAnnual} د.إ سنويًا — وفّر ${SAVE.professional} د.إ`,
     },
     payAnnual: {
-      personal: `ادفع سنويًا — $${PRICE.personal.priceAnnual} (وفّر $${SAVE.personal})`,
-      professional: `ادفع سنويًا — $${PRICE.professional.priceAnnual} (وفّر $${SAVE.professional})`,
-      studio: `ادفع سنويًا — $${PRICE.studio.priceAnnual} (وفّر $${SAVE.studio})`,
+      personal: `ادفع سنويًا — ${PRICE.personal.priceAnnual} د.إ (وفّر ${SAVE.personal} د.إ)`,
+      professional: `ادفع سنويًا — ${PRICE.professional.priceAnnual} د.إ (وفّر ${SAVE.professional} د.إ)`,
     },
     trialLine:
       TRIAL_DAYS > 0 ? `أول ${TRIAL_DAYS} يومًا مجانًا — جرّبه على صورك أنت قبل أي خصم.` : "",
@@ -785,7 +769,7 @@ const ar: Dict = {
   },
   pricing: {
     metaTitle: "التسعير",
-    metaDesc: "ثلاث باقات — شخصية واحترافية واستوديو. المحرّك نفسه وجودة 16 بت نفسها؛ الفرق في صيغ التصدير.",
+    metaDesc: "باقتان — Basic و Pro. المحرّك نفسه وجودة 16 بت نفسها؛ و Pro تصدّر DNG.",
     register: "ابدأ من هنا",
     h1a: "اختر باقتك.",
     h1b: "وابقَ صاحب القرار.",
@@ -827,7 +811,7 @@ const ar: Dict = {
   },
   tiers: {
     personal: {
-      name: "شخصية",
+      name: "Basic",
       reading: "لمن يريد صورًا واضحة بالكامل، ويبدأ خطوة بخطوة.",
       carries: [
         "كل مراحل العمل — تحميض ومحاذاة ودمج وتنقيح",
@@ -836,26 +820,16 @@ const ar: Dict = {
         "تصدير JPEG و TIFF بمساحة ألوان sRGB",
         "أدوات التنقيح الأربع كاملة",
       ],
-      edge: "تصدير DNG ومساحة الألوان الواسعة متاحان في الباقة الاحترافية.",
+      edge: "تصدير DNG هو ما تضيفه باقة Pro.",
     },
     professional: {
-      name: "احترافية",
+      name: "Pro",
       reading: "لمن يُكمل تعديل صوره في Camera Raw بعد الدمج.",
       carries: [
-        "كل ما في الباقة الشخصية",
+        "كل ما في باقة Basic",
         "تصدير DNG — ملف خام تتحكّم بألوانه كاملًا في Camera Raw",
         "تصدير TIFF بجودة 16 بت ومساحة ألوان واسعة",
         "ستراتا يحمّض الصورة بأمانة، وأنت تتحكّم بألوانها ومظهرها",
-      ],
-    },
-    studio: {
-      name: "استوديو",
-      reading: "للاستوديوهات — رخصة واحدة تعمل على عدة أجهزة.",
-      carries: [
-        "كل ما في الباقة الاحترافية",
-        "تفعيل على 3 أجهزة",
-        "دعم بأولوية مباشرة من الصانع",
-        "وصول مبكّر للتحديثات الجديدة",
       ],
     },
   },
