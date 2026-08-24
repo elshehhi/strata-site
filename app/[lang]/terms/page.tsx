@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import LedgerPage, { type LedgerSection } from "@/components/LedgerPage";
-import { getDict, isLocale, type Locale } from "@/lib/i18n";
+import { altsFor, getDict, isLocale, type Locale } from "@/lib/i18n";
 
 /**
  * The terms ledger — subscription, refunds, fair use. Two clauses are
@@ -155,7 +155,11 @@ const CONTENT: Record<
 
 export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
   const lang: Locale = isLocale(params.lang) ? params.lang : "ar";
-  return { title: lang === "ar" ? "الشروط" : "Terms", description: CONTENT[lang].intro };
+  return {
+    title: lang === "ar" ? "الشروط" : "Terms",
+    description: CONTENT[lang].intro,
+    alternates: altsFor(lang, "/terms"),
+  };
 }
 
 export default function TermsPage({ params }: { params: { lang: string } }) {

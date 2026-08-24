@@ -2,12 +2,16 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import SiteHeader from "@/components/SiteHeader";
 import StrataMark from "@/components/StrataMark";
-import { getDict, isLocale, type Locale } from "@/lib/i18n";
+import { altsFor, getDict, isLocale, type Locale } from "@/lib/i18n";
 
 export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
   const lang: Locale = isLocale(params.lang) ? params.lang : "ar";
   const t = getDict(lang);
-  return { title: t.download.metaTitle, description: t.download.p };
+  return {
+    title: t.download.metaTitle,
+    description: t.download.p,
+    alternates: altsFor(lang, "/download"),
+  };
 }
 
 /**
@@ -26,6 +30,12 @@ export default function DownloadPage({ params }: { params: { lang: string } }) {
   const winUrl =
     process.env.NEXT_PUBLIC_DOWNLOAD_URL_WIN?.trim() ||
     "https://github.com/elshehhi/strata-releases/releases/latest/download/STRATA-Setup-win64.exe";
+  // macOS is gated behind explicit env vars with NO fallback URL — so the card stays honestly
+  // "coming" until signed + notarized builds exist. Point these at the release assets
+  // (STRATA-macos-apple-silicon.zip / STRATA-macos-intel.zip) to light the download up.
+  const macSiliconUrl = process.env.NEXT_PUBLIC_DOWNLOAD_URL_MAC_SILICON?.trim() || "";
+  const macIntelUrl = process.env.NEXT_PUBLIC_DOWNLOAD_URL_MAC_INTEL?.trim() || "";
+  const macReady = Boolean(macSiliconUrl || macIntelUrl);
 
   return (
     <>
@@ -92,11 +102,42 @@ export default function DownloadPage({ params }: { params: { lang: string } }) {
                 )}
               </div>
 
-              {/* macOS — honest */}
-              <div className="rounded-lg bg-ink-1 hairline p-8">
-                <h2 className="voice-moment text-lead text-paper-mid">{t.macTitle}</h2>
-                <p className="mt-3 text-sm text-paper-low leading-relaxed">{t.macLine}</p>
-              </div>
+              {/* macOS — lights up when signed builds are published; honest "coming" until then */}
+              {macReady ? (
+                <div className="rounded-lg bg-ink-1 hairline-strong p-8 shadow-[0_0_70px_-22px_rgba(232,162,92,.35)]">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h2 className="voice-moment text-title text-paper-hi">{t.macTitle}</h2>
+                      <p className="voice-truth mt-2 text-caption text-paper-low">{t.macSpec}</p>
+                    </div>
+                    <span className="voice-truth text-micro tracking-micro uppercase px-3 py-1.5 rounded bg-ink-2 border border-hairline text-dawn">
+                      {t.version}
+                    </span>
+                  </div>
+                  <div className="depth-ribbon h-px my-7" dir="ltr" />
+                  <div className="flex flex-wrap gap-3">
+                    {macSiliconUrl ? (
+                      <a href={macSiliconUrl} className="cta justify-center">
+                        {t.macGetSilicon}
+                        <span aria-hidden>↓</span>
+                      </a>
+                    ) : null}
+                    {macIntelUrl ? (
+                      <a href={macIntelUrl} className="ghost justify-center">
+                        {t.macGetIntel}
+                        <span aria-hidden>↓</span>
+                      </a>
+                    ) : null}
+                  </div>
+                  <p className="mt-5 text-caption text-paper-low leading-relaxed max-w-md">{t.macChip}</p>
+                  <p className="mt-3 text-caption text-paper-low leading-relaxed max-w-md">{t.macFirstRun}</p>
+                </div>
+              ) : (
+                <div className="rounded-lg bg-ink-1 hairline p-8">
+                  <h2 className="voice-moment text-lead text-paper-mid">{t.macTitle}</h2>
+                  <p className="mt-3 text-sm text-paper-low leading-relaxed">{t.macLine}</p>
+                </div>
+              )}
 
               {/* requirements */}
               <div className="rounded-lg bg-ink-1 hairline p-8">

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import StrataMark from "../StrataMark";
-import { TIERS } from "@/lib/tiers";
+import { TIERS, formatPrice } from "@/lib/tiers";
 import { docsUrl, type Dict, type Locale } from "@/lib/i18n";
 
 const rise = {
@@ -93,7 +93,7 @@ export default function ClosingChapter({
               >
                 <p className="voice-moment text-lead text-paper-hi">{tiersT[tier.id].name}</p>
                 <p className="voice-truth mt-2 text-caption text-paper-low">
-                  {t.from} <span className="text-dawn">${tier.priceMonthly}</span> {t.perMonth}
+                  {t.from} <span className="text-dawn">{formatPrice(tier.priceMonthly, lang)}</span> {t.perMonth}
                 </p>
                 <p className="mt-4 text-sm text-paper-mid leading-relaxed">
                   {tiersT[tier.id].reading}

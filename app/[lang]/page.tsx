@@ -13,7 +13,13 @@ import {
   Close9,
 } from "@/components/nine/Sections9";
 import FieldChapter from "@/components/chapters/FieldChapter";
-import { getDict, isLocale, type Locale } from "@/lib/i18n";
+import type { Metadata } from "next";
+import { altsFor, getDict, isLocale, type Locale } from "@/lib/i18n";
+
+export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
+  const lang: Locale = isLocale(params.lang) ? params.lang : "ar";
+  return { alternates: altsFor(lang, "") };
+}
 
 /**
  * "النسخة التاسعة" — the landing that survived five judges:

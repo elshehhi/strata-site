@@ -3,13 +3,17 @@ import SiteHeader from "@/components/SiteHeader";
 import MakerLetter from "@/components/nine/MakerLetter";
 import FoundingCountdown from "@/components/nine/FoundingCountdown";
 import BuyFlow from "@/components/nine/BuyFlow";
-import { TIERS, FOUNDING_DEADLINE } from "@/lib/tiers";
-import { getDict, isLocale, type Locale } from "@/lib/i18n";
+import { TIERS, FOUNDING_DEADLINE, formatPrice } from "@/lib/tiers";
+import { altsFor, getDict, isLocale, type Locale } from "@/lib/i18n";
 
 export function generateMetadata({ params }: { params: { lang: string } }): Metadata {
   const lang: Locale = isLocale(params.lang) ? params.lang : "ar";
   const t = getDict(lang);
-  return { title: t.pricing.metaTitle, description: t.pricing.metaDesc };
+  return {
+    title: t.pricing.metaTitle,
+    description: t.pricing.metaDesc,
+    alternates: altsFor(lang, "/pricing"),
+  };
 }
 
 /**
@@ -98,9 +102,9 @@ export default function PricingPage({ params }: { params: { lang: string } }) {
                   </p>
                   <p className="mt-3 flex items-baseline gap-2.5">
                     <span className="voice-truth text-lead text-paper-low/70 line-through decoration-rust/60 decoration-1">
-                      ${tier.regularMonthly}
+                      {formatPrice(tier.regularMonthly, lang)}
                     </span>
-                    <span className="voice-moment text-feature text-paper-hi">${tier.priceMonthly}</span>
+                    <span className="voice-moment text-feature text-paper-hi">{formatPrice(tier.priceMonthly, lang)}</span>
                     <span className="voice-truth text-caption text-paper-low">{t.perMonth}</span>
                   </p>
                   <p className="voice-truth mt-2 text-caption text-dawn">{d.nine.annual[tier.id]}</p>

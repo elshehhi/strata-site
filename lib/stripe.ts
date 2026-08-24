@@ -21,12 +21,10 @@ export function priceIdFor(tier: TierId, billing: Billing = "monthly"): string |
   const monthly: Record<TierId, string | undefined> = {
     personal: process.env.STRIPE_PRICE_PERSONAL,
     professional: process.env.STRIPE_PRICE_PROFESSIONAL,
-    studio: process.env.STRIPE_PRICE_STUDIO,
   };
   const annual: Record<TierId, string | undefined> = {
     personal: process.env.STRIPE_PRICE_PERSONAL_ANNUAL,
     professional: process.env.STRIPE_PRICE_PROFESSIONAL_ANNUAL,
-    studio: process.env.STRIPE_PRICE_STUDIO_ANNUAL,
   };
   return billing === "annual" ? annual[tier] : monthly[tier];
 }

@@ -58,11 +58,17 @@ export async function POST(req: NextRequest) {
       locale: lang === "en" ? "en" : "auto",
       line_items: [{ price, quantity: 1 }],
       subscription_data: {
-        metadata: { strata_tier: tier.id, strata_billing: billing },
+        // `platform` is the cross-repo Stripe ownership tag (shared account with
+        // قائد الضوء) — see ahmed-hub's docs/architecture/STRIPE_METADATA_CONVENTION.md.
+        // STRATA is a platform in its own right, so the value is 'strata'. That
+        // value only became valid on 2026-07-25: sessions and subscriptions
+        // created before then carry 'focusstack' and are attributed downstream by
+        // `strata_tier` instead, which is one reason that key stays.
+        metadata: { platform: 'strata', strata_tier: tier.id, strata_billing: billing },
         // a real test window for an audience whose subject only shows up at dawn
         ...(TRIAL_DAYS > 0 ? { trial_period_days: TRIAL_DAYS } : {}),
       },
-      metadata: { strata_tier: tier.id, strata_billing: billing },
+      metadata: { platform: 'strata', strata_tier: tier.id, strata_billing: billing },
       return_url: `${origin}/${lang}/success?session_id={CHECKOUT_SESSION_ID}`,
       automatic_tax: { enabled: false },
     });
